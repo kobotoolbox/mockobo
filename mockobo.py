@@ -226,7 +226,7 @@ def get_submission_data(asset_content, media_file: Optional[str] = None):
             res = round(random() * randint(0, 99999), randint(1, 10))
 
         # GEO QUESTIONS
-        elif data_type == 'geopoint':
+        elif data_type in ['geopoint', 'background-geopoint', 'start-geopoint']:
             res = get_point()
         elif data_type == 'geotrace':
             res = ';'.join([get_point(), get_point()])
