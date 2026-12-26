@@ -152,10 +152,10 @@ def get_asset_details(asset):
     }
 
 
-def get_submission_misc(_uuid, deployment_data):
+def get_submission_misc(_uuid, asset):
     return {
-        'formhub': {'uuid': _uuid},
-        '__version__': get_version_id(deployment_data),
+        'formhub': {'uuid': asset['deployment__uuid']},
+        '__version__': get_version_id(asset['deployed_versions']),
         'meta': {'instanceID': get_instance_id(_uuid)}
     }
 
@@ -247,7 +247,7 @@ def get_submission_data(asset_content, media_file: Optional[str] = None):
 
 def get_submission(_uuid, asset, media_file: Optional[str] = None):
     return {
-        **get_submission_misc(_uuid, asset['deployed_versions']),
+        **get_submission_misc(_uuid, asset),
         **get_submission_data(asset['content'], media_file)
     }
 
